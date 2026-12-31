@@ -162,7 +162,7 @@ footer{flex:none}
    <div class="record"><span class="label">Best time</span><strong id="bestTime">—</strong></div>
   </div>
   <button id="action"><strong id="actionTitle">TAP TO START</strong><span id="actionSub">Tap anywhere to begin</span></button>
-  <div id="share"><p id="shareText">Free to play. One tap from midnight.</p><button id="copy" data-control disabled>COPY</button></div>
+  <div id="share"><p id="shareText">Free to play. One tap from midnight.</p><a id="post" data-control href="#" target="_blank" rel="noopener" style="display:none;min-height:44px;padding:0 14px;align-items:center;border-radius:10px;background:#f4c86a;color:#111;font-weight:700;text-decoration:none;font-size:13px">POST</a><button id="copy" data-control disabled>COPY</button></div>
   <textarea id="manual" data-control readonly hidden aria-label="Copy your share line"></textarea>
  </footer>
 </div>
@@ -552,6 +552,11 @@ async function copyShare(){
  clearTimeout(copyTimer);copyTimer=setTimeout(()=>{$('copy').textContent='COPY'},1600);
 }
 $('copy').addEventListener('click',e=>{e.stopPropagation();copyShare()});
+function updatePost(){const a=$('post');if(saved.best===null){a.style.display='none';return;}
+ const t=$('shareText').textContent+'\n\nhttps://rondexter.github.io/midnight-drop/';
+ a.href='https://x.com/intent/post?in_reply_to=2138641575387259366&text='+encodeURIComponent(t);a.style.display='inline-flex';}
+$('post').addEventListener('click',e=>{e.stopPropagation();updatePost();if(phase==='success'){autoAdvance=false;setAction('TAP FOR LEVEL '+(level+1),'Tap anywhere when you are ready');}});
+setInterval(updatePost,500);
 window.addEventListener('resize',resize);
 function frame(t){
  const dt=Math.max(0,Math.min(.05,(t-lastFrame)/1000));lastFrame=t;
