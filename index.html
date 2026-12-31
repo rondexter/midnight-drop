@@ -392,7 +392,7 @@ function begin(){
  streakResetIfNeeded();
  prepare(level);
  phase='running';round.began=now();changedAt=round.began;lastTick=0;autoAdvance=true;
- $('flash').classList.remove('go');$('clockWrap').style.opacity='1';
+ $('flash').classList.remove('go');$('clockWrap').style.opacity='1';particles=[];rings=[];$('glow').classList.remove('go');
  $('result').textContent='Stop at midnight';$('result').className='';
  $('detail').textContent='One tap stops the clock.';
  $('marker').style.display='none';$('meter').classList.remove('miss');
