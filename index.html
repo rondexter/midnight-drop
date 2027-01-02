@@ -430,7 +430,7 @@ function finish(rem,timedOut=false){
  $('progress').setAttribute('stroke-dashoffset',String(1000*(1-Math.max(0,Math.min(1,rem/round.start)))));
  $('clockLabel').textContent=rem<0?'AFTER MIDNIGHT':rem>0?'BEFORE MIDNIGHT':'EXACTLY MIDNIGHT';
  lastResult={remaining:rem,distance:dist,success,great,level,timedOut};
- if(saved.best===null||dist<saved.best)saved.best=dist;
+ if(success&&(saved.best===null||dist<saved.best))saved.best=dist;
  const direction=rem>0?'early':'late';
  const delta='+'+(dist/1000).toFixed(3)+'s '+direction;
  $('result').textContent=dist===0?'EXACTLY MIDNIGHT':delta;
@@ -469,7 +469,7 @@ function tap(){
  if(phase==='paused'){begin();return;}
  if(t-changedAt<280)return;
  if(phase==='success'){level++;begin();return;}
- if(phase==='failed'){resetPending=true;begin();}
+ if(phase==='failed'){if(t-changedAt<600)return;resetPending=true;begin();}
 }
 function update(t){
  if(phase==='running')renderRound(t);
